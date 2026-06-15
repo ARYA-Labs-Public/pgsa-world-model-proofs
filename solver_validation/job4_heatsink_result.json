@@ -1,0 +1,35 @@
+{
+  "success": true,
+  "status": "ok",
+  "error_message": "",
+  "solver_name": "elmer",
+  "analysis_type": "thermal_steady",
+  "scalars": {
+    "t_min_k": 396.859,
+    "t_max_k": 401.217,
+    "t_mean_k": 398.743,
+    "t_min_c": 123.709,
+    "t_max_c": 128.067,
+    "t_mean_c": 125.593,
+    "valid_nodes": 30421.0,
+    "degenerate_nodes": 0.0
+  },
+  "n_nodes": 30421,
+  "n_elements": 25266,
+  "solve_time_s": 3.43,
+  "total_time_s": 4.71,
+  "solver_iterations": 0,
+  "fields_available": [
+    "temperature"
+  ],
+  "output_files": {
+    "workdir": "/tmp/elmer_h01w7isv"
+  },
+  "_gs_uri": "gs://qo_data_uploads/sim_runs/20260607T130006Z/geometry/job4_heatsink.msh",
+  "_resolved_local": "/home/s/qo-elmer-fix/data/_gs_fetch/qo_data_uploads/sim_runs/20260607T130006Z/geometry/job4_heatsink.msh",
+  "_placeholder_mesh": false,
+  "_expected": {
+    "T_base_C": 132.4,
+    "R_th_KperW": 1.074
+  }
+}

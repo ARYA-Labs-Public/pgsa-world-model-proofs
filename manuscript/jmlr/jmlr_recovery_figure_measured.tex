@@ -1,0 +1,48 @@
+% Measured recovery figure (4-column grid, chaotic boxed).
+% Placement: PGSA section, immediately after the Symbolic Identifiability theorem.
+% Requires fig_recovery_grid.png and labels def:basis, thm:ident, thm:ceiling,
+% fig:error_growth, tab:linident. Single-column width; landscape aspect ~1.44.
+
+Figure~\ref{fig:recovery_pgsa} shows what Theorem~\ref{thm:ident} means
+on the seven measured systems.
+The Gaussianizing representation that a statistical model forms corrupts
+the geometry of each bounded orbit, turning a closed orbit into a pinched
+astroid, while symbolic inversion on the causal basis recovers the state
+exactly.
+The static distortion is modest in $R^2$, about $0.90$ on the smooth
+systems, but it is a fixed bias, and Theorem~\ref{thm:ceiling} and
+Figure~\ref{fig:error_growth} show how that bias compounds over a rollout.
+A second pattern in the same figure is worth stating plainly:
+identifiability and temporal consistency run in opposite directions across
+the suite.
+The two chaotic systems are near-Gaussian, so they are the easiest to
+identify ($R^2 \approx 0.99$), yet their temporal horizon is the shortest,
+finite at about 31 Lyapunov times (Theorem~\ref{thm:ceiling}).
+The smooth systems are more non-Gaussian, so they are harder to identify
+($R^2 \approx 0.90$), yet their horizon is near-infinite.
+
+\begin{figure*}[!ht]
+\centering
+\includegraphics[width=\textwidth,keepaspectratio]{fig_recovery_grid.png}
+\caption{\textbf{Measured recovery on seven physical systems.}
+For each system, the true latent state (top row of each triptych), the
+LeJEPA representation (middle), and the PGSA recovery (bottom), each shown
+as a labeled 2D projection of the standardized state.
+The LeJEPA representation is the closed-form population-optimal
+isotropic-Gaussian map, the same construction behind
+Table~\ref{tab:linident}; it Gaussianizes each marginal and corrupts the
+orbit geometry, turning a closed orbit into a pinched astroid, while
+preserving most linear variance (linear identifiability $R^2 \approx 0.90$
+on the smooth systems, $0.99$ on the chaotic ones).
+PGSA inverts the observation map on the causal basis
+(Definition~\ref{def:basis}) and recovers the state exactly ($R^2 = 1$, by
+construction; Theorem~\ref{thm:ident}).
+The two chaotic systems are boxed: they are near-Gaussian and the easiest
+to identify, yet their temporal horizon is finite at about 31 Lyapunov
+times (Theorem~\ref{thm:ceiling}), whereas the smooth systems are harder to
+identify but have a near-infinite horizon.
+Identifiability and temporal consistency therefore run in opposite
+directions across the suite.
+$R^2$ values reproduce Table~\ref{tab:linident}.}
+\label{fig:recovery_pgsa}
+\end{figure*}

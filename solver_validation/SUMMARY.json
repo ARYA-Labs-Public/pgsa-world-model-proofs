@@ -1,0 +1,54 @@
+[
+  {
+    "job": "job3_cantilever",
+    "solver": "calculix",
+    "success": true,
+    "status": "ok",
+    "placeholder": false,
+    "n_nodes": 6552,
+    "expected": {
+      "max_von_mises_MPa": 2400,
+      "max_disp_mm": 16
+    },
+    "max_von_mises_pa": 2376490000.0,
+    "max_displacement_m": 0.0151627
+  },
+  {
+    "job": "job2_plate",
+    "solver": "calculix",
+    "success": true,
+    "status": "ok",
+    "placeholder": false,
+    "n_nodes": 114696,
+    "expected": {
+      "note": "cantilever BC (only face_x0_fixed) \u2014 NOT CCCC/SSSS"
+    },
+    "freq_1_hz": 42.8851
+  },
+  {
+    "job": "job4_heatsink",
+    "solver": "elmer",
+    "success": true,
+    "status": "ok",
+    "placeholder": false,
+    "n_nodes": 30421,
+    "expected": {
+      "T_base_C": 132.4,
+      "R_th_KperW": 1.074
+    },
+    "t_max_c": 128.067
+  },
+  {
+    "job": "job1_solenoid",
+    "solver": "elmer",
+    "success": true,
+    "status": "ok",
+    "placeholder": false,
+    "n_nodes": 7590,
+    "expected": {
+      "B_center_mT": 14.05
+    },
+    "b_center_mt": 14.9166,
+    "bz_center_t": 0.0149162
+  }
+]

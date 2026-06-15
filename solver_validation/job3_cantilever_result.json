@@ -1,0 +1,33 @@
+{
+  "success": true,
+  "status": "ok",
+  "error_message": "",
+  "solver_name": "calculix",
+  "analysis_type": "structural_static",
+  "scalars": {
+    "max_displacement_m": 0.0151627,
+    "mean_displacement_m": 0.00570232,
+    "max_von_mises_pa": 2376490000.0,
+    "mean_von_mises_pa": 788173000.0
+  },
+  "n_nodes": 6552,
+  "n_elements": 0,
+  "solve_time_s": 1.12,
+  "total_time_s": 3.3,
+  "solver_iterations": 0,
+  "fields_available": [
+    "displacement",
+    "von_mises_stress",
+    "stress_tensor"
+  ],
+  "output_files": {
+    "workdir": "/tmp/calculix_fqg7f_zh"
+  },
+  "_gs_uri": "gs://qo_data_uploads/sim_runs/20260607T130006Z/geometry/job3_cantilever.msh",
+  "_resolved_local": "/home/s/qo-elmer-fix/data/_gs_fetch/qo_data_uploads/sim_runs/20260607T130006Z/geometry/job3_cantilever.msh",
+  "_placeholder_mesh": false,
+  "_expected": {
+    "max_von_mises_MPa": 2400,
+    "max_disp_mm": 16
+  }
+}

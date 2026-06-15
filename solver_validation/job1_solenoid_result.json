@@ -1,0 +1,34 @@
+{
+  "success": true,
+  "status": "ok",
+  "error_message": "",
+  "solver_name": "elmer",
+  "analysis_type": "em_magnetostatic",
+  "scalars": {
+    "bx_center_t": 9.4008e-05,
+    "by_center_t": 5.49915e-05,
+    "bz_center_t": 0.0149162,
+    "b_center_t": 0.0149166,
+    "b_center_mt": 14.9166,
+    "b_max_t": 0.0149166,
+    "b_mean_t": 0.000212912,
+    "n_nodes": 7590.0
+  },
+  "n_nodes": 7590,
+  "n_elements": 43830,
+  "solve_time_s": 20.84,
+  "total_time_s": 22.05,
+  "solver_iterations": 0,
+  "fields_available": [
+    "magnetic_flux_density"
+  ],
+  "output_files": {
+    "workdir": "/tmp/elmer_j5ht_4oo"
+  },
+  "_gs_uri": "gs://qo_data_uploads/sim_runs/20260607T130006Z/geometry/job1_solenoid.msh",
+  "_resolved_local": "/home/s/qo-elmer-fix/data/_gs_fetch/qo_data_uploads/sim_runs/20260607T130006Z/geometry/job1_solenoid.msh",
+  "_placeholder_mesh": false,
+  "_expected": {
+    "B_center_mT": 14.05
+  }
+}

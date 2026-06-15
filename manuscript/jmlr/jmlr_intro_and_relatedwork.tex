@@ -1,0 +1,241 @@
+% ============================================================
+% JMLR version: expanded Introduction + Related Work / Problem Statement
+% Drop-in replacement for the current \section{Introduction} and
+% \section{Background...} of the paper.
+%
+% Integration notes:
+%  1. Replace the existing Introduction and Background sections with the
+%     two sections below. Keep everything from "The Physics-Grounded
+%     Symbolic Architecture" onward unchanged.
+%  2. Add \label{sec:pgsa} to the architecture section header:
+%       \section{The Physics-Grounded Symbolic Architecture}\label{sec:pgsa}
+%  3. Cross-references use the canonical labels already in the paper:
+%       thm:ident, thm:temp, thm:ceiling, thm:order, thm:approx,
+%       prop:blind, cor:pixel, cor:attention, def:basis,
+%       fig:lejepa_comparison, meth:prop1.
+%  4. Bibliography keys used: klindt2026, uhlenbeck1930, raissi2019,
+%     greydanus2019, lutter2019, lusch2018, cranmer2020, hyvarinen2016,
+%     khemakhem2020 (all present in the current thebibliography).
+%  5. For the JMLR submission, swap the article preamble for
+%     \usepackage{jmlr2e}; the section bodies need no change.
+% ============================================================
+
+\section{Introduction}
+
+A World Model is only as useful as it is consistent.
+A model that predicts the next state accurately but accumulates error
+over time is not modeling the world; it is modeling a local
+neighbourhood of the world, beyond which its predictions become
+unreliable.
+For perception this is a tolerable nuisance.
+For planning, control, and scientific simulation, which are the core
+uses of a World Model in robotics, autonomous vehicles, and
+engineering, it is disqualifying.
+Temporal consistency is therefore not a desirable feature of a World
+Model. It is a necessary one.
+
+The current effort to build foundational World Models follows two
+broad strategies, and a precise temporal-consistency limit applies to
+each.
+
+\paragraph{The generative pixel-space strategy.}
+Models in this family, including high-capacity video generators such
+as Sora, Veo, and Cosmos, treat a scene as a sequence of pixels or
+volumetric tokens and predict the next frame autoregressively.
+The strategy is expressive, but perception and dynamics are entangled
+in a single statistical mechanism trained to match the data
+distribution.
+Every single-step prediction carries a representation error that the
+next step consumes as input, so error accumulates along the rollout,
+at least linearly for energy-conserving dynamics and exponentially
+once the system is chaotic.
+We make this mechanism precise in
+Proposition~\ref{prop:blind} and Corollary~\ref{cor:pixel}: a model that cannot separate the act of
+seeing from the law of motion inherits a finite consistency horizon
+for a reason more basic than capacity.
+
+\paragraph{The latent predictive strategy.}
+Joint-Embedding Predictive Architectures (JEPA, I-JEPA, V-JEPA) and
+related energy-based predictors avoid pixel noise by predicting in an
+abstract latent space rather than in observation space.
+This removes the perceptual-reconstruction burden, but it does not
+remove the consistency limit; it relocates it.
+Klindt, LeCun, and Balestriero~\cite{klindt2026} proved a landmark
+result that states the limit exactly: LeJEPA, a JEPA with Gaussian
+regularization, achieves \emph{linear identifiability}, the linear
+recovery of the world's true latent variables, if and only if the
+world's latents are Gaussian and evolve under a stationary,
+additive-noise (Ornstein-Uhlenbeck) transition~\cite{uhlenbeck1930}.
+Their Theorem~5.3 shows that the recovery degrades gracefully when the
+training objectives are met only approximately.
+
+\paragraph{Why the Gaussian boundary bites.}
+The Ornstein-Uhlenbeck transition
+$z' = \rho z + \sqrt{1-\rho^2}\,\eta$, with
+$\eta \sim \mathcal{N}(0,I_n)$, is mean-reverting by construction, and
+it is the only stationary additive-noise transition for a Gaussian
+latent.
+The physical world is not mean-reverting.
+A projectile does not return to its launch point, a phase transition
+does not undo itself, and turbulence does not relax to its initial
+condition.
+For any system whose latent dynamics are not Ornstein-Uhlenbeck, which
+is to say for the great majority of physical systems of scientific and
+engineering interest, the identifiability guarantee fails, the learned
+representation is a nonlinear distortion of the true latents, and the
+representation error grows without bound as the rollout lengthens.
+The limit is not a defect of any one network. It is a property of
+statistical alignment on a non-Gaussian world.
+
+\paragraph{This paper.}
+We show that near-infinite temporal consistency is achievable, and
+that it does not come from a better statistical objective.
+It comes from grounding the architecture in the causal generator of
+the world's dynamics.
+We introduce the \textbf{Physics-Grounded Symbolic Architecture}
+(PGSA), which represents state in a symbolic basis of physical
+quantities and advances it with the system's own governing equations
+rather than with a learned transition fitted to data.
+Our contributions are:
+
+\begin{enumerate}[itemsep=2pt,topsep=3pt]
+\item \textbf{Identifiability without Gaussianity.}
+A PGSA achieves exact linear identifiability for any latent
+distribution, with no Gaussianity or stationarity assumption,
+conditional only on the existence of a causal basis for the dynamics
+(Definition~\ref{def:basis} and Theorem~\ref{thm:ident}).
+\item \textbf{A machine-precision error floor.}
+The per-step error of a PGSA is bounded by numerical precision $\mu$
+alone, not by a representation bias (Theorem~\ref{thm:temp}).
+\item \textbf{Near-infinite temporal consistency.}
+For any non-chaotic physical system the consistency horizon is set by
+$\mu$ and the system's Lipschitz constant rather than by the number of
+steps, so it exceeds any practical rollout by many orders of magnitude
+(Theorems~\ref{thm:ceiling} and~\ref{thm:order}).
+For chaotic systems the horizon stays finite for every architecture;
+symbolic grounding extends it by replacing a representation bias
+$\kappa(p)$ with machine precision $\mu$ inside the Lyapunov time.
+\item \textbf{A matching bound for statistical models.}
+No statistical World Model trained by spectral alignment can reach
+this regime on a non-Gaussian world, at any model capacity or data
+volume (Theorem~\ref{thm:ceiling}).
+Attention does not change the conclusion: it enlarges the constant in
+the horizon but cannot remove the ceiling (Corollary~\ref{cor:attention}).
+\item \textbf{Monotone improvement without retraining.}
+As the symbolic basis (the Atom Registry) grows, the residual error
+decreases monotonically and without any retraining (Theorem~\ref{thm:approx}).
+\end{enumerate}
+
+The algebraic cores of
+Theorems~\ref{thm:ident}, \ref{thm:temp}, \ref{thm:ceiling}, and~\ref{thm:approx} are machine-checked
+in Lean~4 with Mathlib4 v4.31.0 and carry zero \texttt{sorry}
+placeholders; the Klindt et al.\ converse enters as a cited external
+premise rather than a re-proved result.
+The theory is instantiated on seven dynamical systems integrated to
+numerical tolerance and on four engineering systems solved by finite
+elements, all reproducible from the accompanying artifact.
+Section~\ref{sec:pgsa} defines the architecture; the remaining sections
+develop the formal results, the measurements, and the limitations.
+
+\section{The Temporal Consistency Problem and Related Work}\label{sec:problem}
+
+\paragraph{Setup.}
+Let the world's true latent variables be $z \in \mathbb{R}^n$ and let
+$W\colon \mathbb{R}^n \to \mathbb{R}^n$ be the world's true transition.
+A statistical World Model learns a representation $h = f \circ g$ and a
+predicted transition $\hat{W}$, and rolls out by composing $\hat{W}$
+in the learned space.
+The single-step error is
+$\epsilon_1(z) = \|W(z) - \hat{W}(h(z))\|_2$, and $\epsilon_t$ denotes
+the accumulated error after $t$ steps.
+We measure consistency by the horizon
+$T^*(\delta) = \min\{t : \epsilon_t > \delta\}$, the first step at
+which the error exceeds a fixed tolerance $\delta$.
+
+\paragraph{The latent bound.}
+For LeJEPA in a Gaussian world, Klindt et al.~\cite{klindt2026} prove
+$\epsilon_1 = 0$ at the optimum (their Theorem~5.1) and that the
+Gaussian is the unique latent distribution with this property (their
+Theorem~5.2).
+For a non-Gaussian world the optimal representation is therefore a
+nonlinear distortion of the true latents, and the residual bias is
+captured by a single scalar,
+$\kappa(p) = \sup_z \|h^*(z) - z\|_2 > 0$.
+Because the learned transition reapplies this bias at every step, the
+statistical horizon is $T^*_{\mathrm{stat}} = \delta/\kappa(p)$:
+finite whenever $\kappa(p) > 0$, and independent of model size or
+training-set size.
+Theorem~\ref{thm:ceiling} states this bound, and
+Figure~\ref{fig:lejepa_comparison} shows the failure directly, on the
+population-optimal representation, with no encoder trained.
+
+\paragraph{The pixel-space mechanism.}
+Generative pixel-space models face the latent bound and an additional
+one.
+Perception and dynamics are not separated: one statistical mechanism
+maps observations to a representation and predicts the next
+observation.
+Proposition~\ref{prop:blind} and Corollary~\ref{cor:pixel} show that such a model cannot in general
+recover the causal state, so its single-step error is bounded below by
+the perceptual mismatch and its rollout error compounds, linearly for
+energy-conserving dynamics and exponentially for chaotic dynamics.
+This is why pixel rollouts drift on a timescale far shorter than the
+latent bound alone would predict.
+
+\paragraph{The role of attention.}
+Transformer World Models with statistically aligned latents inherit
+the same ceiling.
+Attention couples states across a context window and can lower the
+effective per-step bias, but it cannot drive that bias to zero on a
+non-Gaussian world.
+Corollary~\ref{cor:attention} makes this quantitative: attention multiplies the
+horizon by a constant set by the context length and leaves the
+finiteness of $T^*_{\mathrm{stat}}$ unchanged.
+
+\paragraph{Physics-informed learning.}
+A substantial line of work injects physical structure into learned
+models.
+Physics-informed neural networks enforce governing equations as soft
+penalties~\cite{raissi2019}.
+Hamiltonian and Lagrangian networks build conservation laws into the
+architecture~\cite{greydanus2019,lutter2019}.
+Koopman and operator methods learn linear representations of nonlinear
+dynamics~\cite{lusch2018}, and symbolic regression recovers governing
+equations from data~\cite{cranmer2020}.
+These methods reduce error but do not establish identifiability
+without a distributional assumption; the identifiability question is
+the one Klindt et al.\ answered for the Gaussian case and that
+nonlinear independent component analysis studies more
+generally~\cite{hyvarinen2016,khemakhem2020}.
+The present work removes the Gaussianity requirement entirely by
+grounding the representation in a causal basis of the dynamics, and
+bounds the resulting horizon.
+
+\begin{figure*}[!ht]
+\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{fig1_lejepa_comparison.png}
+\caption{\textbf{The Gaussian Assumption Fails for Physical World Models: a Direct Comparison.}
+Each row shows a physical system's true latent distribution (World~$z$), the nonlinearly
+mixed observation (Data~$x = g(z)$), and the representation recovered by a
+LeJEPA-style model ($f(x)$).
+Top row (Gaussian): the guarantee of Klindt et al.~\cite{klindt2026} holds: the
+recovered representation is a linear rotation of the true latents, and
+$T^*_{\mathrm{JEPA}} = \infty$.
+Remaining rows (Quantum H.O., Phase Transition, Turbulent Flow): all are
+non-Gaussian physical systems.
+In every case the LeJEPA representation fails to recover the true structure (modes
+merge, phase boundaries collapse, heavy tails shrink to the mean), and
+$T^*_{\mathrm{JEPA}} < 1$ step.
+This is the empirical motivation for the formal results of this paper.}
+\label{fig:lejepa_comparison}
+\end{figure*}
+
+\begin{proposition}[Statistical Temporal Divergence]\label{prop:diverge}
+For any statistical World Model trained via spectral alignment on a
+non-Gaussian world, there exists a finite time $T^*$ such that
+$\epsilon_t > \delta$ for all $t > T^*$ and any fixed tolerance
+$\delta > 0$.
+\end{proposition}
+
+The proof follows directly from Klindt et al.\ Theorem~5.2 and is
+given in Methods~\ref{meth:prop1}.

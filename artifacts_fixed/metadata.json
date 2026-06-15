@@ -1,0 +1,109 @@
+{
+  "methodology": {
+    "integrator": "scipy RK45 (rtol=1e-10, atol=1e-12)",
+    "non_gaussianity_definition": "mean absolute excess kurtosis (Fisher) over non-degenerate state coordinates; Gaussian = 0",
+    "non_gaussianity_note": "This is the non-Gaussianity of the system, evidence that Klindt et al. Theorem 5.2 applies (optimal representation bias is nonzero). It is NOT the representation bias kappa(p) = sup_z ||h*(z) - z||_2 that appears in Theorem 4, which is a property of a trained encoder.",
+    "lambda_definition": "largest Lyapunov exponent via Benettin renormalization (perturbation rescaled to D0 each interval)",
+    "L_step_ratio_note": "median one-step displacement ratio; reported as a diagnostic only; ~1 for all smooth trajectories so NOT used to classify chaos or set the horizon",
+    "lambda_noise_floor_note": "Integrable systems (SHO, rigid body, Kepler) have a true largest Lyapunov exponent of zero. The finite-separation method returns small positive values (<=0.06) for them, reflecting linear phase drift between neighbouring trajectories rather than exponential divergence; these fall below the chaos threshold. The chaotic estimates (Lorenz 0.80, Lorenz-96 1.56) agree with textbook values (0.906, 1.67) to within the finite-time bias of the method.",
+    "horizon_definition": "stable (lambda<=0.10): T*_pgsa = delta/mu steps (machine precision). chaotic (lambda>0.10): T*_pgsa_time = ln(delta/mu)/lambda = ln(delta/mu) Lyapunov times",
+    "T_star_stat": "qualitative only. For non-Gaussian p, Klindt et al. Theorem 5.2 makes the optimal representation a nonlinear distortion, so the bias is present in the optimum from t=0 and the asymptotic statistical horizon is finite. Empirically a trained model holds for a short, system-dependent number of steps (Section 7.2). No delta/kappa number is asserted.",
+    "delta": 0.01,
+    "mu_machine_epsilon": 2.2e-16,
+    "chaos_threshold": 0.1,
+    "ln_delta_over_mu": 31.447733941552368
+  },
+  "systems": [
+    {
+      "name": "Simple Harmonic Oscillator",
+      "file": "sho.npz",
+      "non_gaussianity": 1.5000199995994488,
+      "n_dims_used": 2,
+      "lambda_max": 8.617804254298783e-10,
+      "L_step_ratio_diagnostic": 1.0000000000034297,
+      "regime": "stable",
+      "T_star_pgsa_steps": 45454545454545.45,
+      "T_star_pgsa_seconds": 571198664289.0533,
+      "T_star_pgsa_lyapunov_times": null,
+      "dt": 0.012566370614359173
+    },
+    {
+      "name": "Rigid Body / Billiards",
+      "file": "billiards.npz",
+      "non_gaussianity": 1.4632043107285144,
+      "n_dims_used": 3,
+      "lambda_max": 0.026804082505000625,
+      "L_step_ratio_diagnostic": 0.99999355621554,
+      "regime": "stable",
+      "T_star_pgsa_steps": 45454545454545.45,
+      "T_star_pgsa_seconds": 227272727272.72726,
+      "T_star_pgsa_lyapunov_times": null,
+      "dt": 0.005
+    },
+    {
+      "name": "Planetary Orbital Mechanics",
+      "file": "orbital.npz",
+      "non_gaussianity": 1.4180966545509415,
+      "n_dims_used": 4,
+      "lambda_max": 0.058968984485174784,
+      "L_step_ratio_diagnostic": 0.9999907547306848,
+      "regime": "stable",
+      "T_star_pgsa_steps": 45454545454545.45,
+      "T_star_pgsa_seconds": 90909090909.09091,
+      "T_star_pgsa_lyapunov_times": null,
+      "dt": 0.002
+    },
+    {
+      "name": "Laminar Fluid Dynamics",
+      "file": "laminar.npz",
+      "non_gaussianity": 1.4941581825635337,
+      "n_dims_used": 2,
+      "lambda_max": 0.0024073277961276264,
+      "L_step_ratio_diagnostic": 1.0000000003758958,
+      "regime": "stable",
+      "T_star_pgsa_steps": 45454545454545.45,
+      "T_star_pgsa_seconds": 227272727272.72726,
+      "T_star_pgsa_lyapunov_times": null,
+      "dt": 0.005
+    },
+    {
+      "name": "Turbulent Flow (Lorenz-96)",
+      "file": "lorenz96.npz",
+      "non_gaussianity": 0.5464293579681286,
+      "n_dims_used": 8,
+      "lambda_max": 1.5578330721317974,
+      "L_step_ratio_diagnostic": 0.9993638444604264,
+      "regime": "chaotic",
+      "T_star_pgsa_steps": 8074.737789079829,
+      "T_star_pgsa_seconds": 20.186844472699573,
+      "T_star_pgsa_lyapunov_times": 31.447733941552368,
+      "dt": 0.0025
+    },
+    {
+      "name": "Quantum Harmonic Oscillator",
+      "file": "quantum_ho.npz",
+      "non_gaussianity": 1.500019999599456,
+      "n_dims_used": 2,
+      "lambda_max": 1.0650538192388258e-08,
+      "L_step_ratio_diagnostic": 1.0000000000424272,
+      "regime": "stable",
+      "T_star_pgsa_steps": 45454545454545.45,
+      "T_star_pgsa_seconds": 285599332144.5267,
+      "T_star_pgsa_lyapunov_times": null,
+      "dt": 0.006283185307179587
+    },
+    {
+      "name": "Lorenz Attractor",
+      "file": "lorenz_attractor.npz",
+      "non_gaussianity": 0.5863152814167191,
+      "n_dims_used": 3,
+      "lambda_max": 0.7984180636429263,
+      "L_step_ratio_diagnostic": 0.9968837979130245,
+      "regime": "chaotic",
+      "T_star_pgsa_steps": 19693.77658996492,
+      "T_star_pgsa_seconds": 39.38755317992984,
+      "T_star_pgsa_lyapunov_times": 31.447733941552368,
+      "dt": 0.002
+    }
+  ]
+}

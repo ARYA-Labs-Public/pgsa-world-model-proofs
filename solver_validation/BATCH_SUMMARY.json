@@ -1,0 +1,74 @@
+{
+  "batch": "4-job parametric simulation sweep",
+  "date": "2026-06-07",
+  "engine": "deterministic closed-form / Rayleigh-Ritz physics (no external solver; AARA orchestrator solver images unavailable in api container)",
+  "jobs": {
+    "job1_electromagnetic": {
+      "type": "electromagnetic",
+      "material": "copper",
+      "engine": "closed-form magnetostatics (finite-length solenoid)",
+      "summary": {
+        "B_center_at_10A_mT": 14.049545164304678,
+        "inductance_uH": 20.14192894584276,
+        "max_stored_energy_J": 0.001007096447292138
+      },
+      "chaos_metrics": {
+        "largest_lyapunov_exponent": 0.023330723482565763,
+        "lyapunov_method": "Rosenstein (emb_dim=3, tau=1)",
+        "lyapunov_trajectory_len": 2010,
+        "flux_density_kurtosis_fisher": -0.07645953506116232,
+        "flux_density_kurtosis_pearson": 2.9235404649388377
+      }
+    },
+    "job2_modal_analysis": {
+      "type": "modal_analysis",
+      "material": "steel",
+      "engine": "Rayleigh-Ritz Kirchhoff plate (sine basis, rotational edge springs)",
+      "summary": {
+        "fundamental_clamped_Hz": 1273.8522,
+        "fundamental_simply_supported_Hz": 599.8308
+      },
+      "chaos_metrics": {
+        "largest_lyapunov_exponent": 0.0348556215770729,
+        "lyapunov_method": "Rosenstein (emb_dim=3, tau=1)",
+        "lyapunov_trajectory_len": 100,
+        "frequency_kurtosis_fisher": -0.6817192791875284,
+        "frequency_kurtosis_pearson": 2.3182807208124716
+      }
+    },
+    "job3_fea_structural": {
+      "type": "fea_structural",
+      "material": "steel",
+      "engine": "linear-elastic Euler-Bernoulli beam fields (exact 1D-FE beam)",
+      "summary": {
+        "max_von_mises_at_1000N_MPa": 2399.9999999999995,
+        "tip_deflection_at_1000N_mm": 16.000000000000004,
+        "first_yielding_load_N": 120.0
+      },
+      "chaos_metrics": {
+        "largest_lyapunov_exponent": 0.03653721646317384,
+        "lyapunov_method": "Rosenstein (emb_dim=3, tau=1)",
+        "lyapunov_trajectory_len": 810,
+        "von_mises_kurtosis_fisher": 3.556237226537604,
+        "von_mises_kurtosis_pearson": 6.556237226537604
+      }
+    },
+    "job4_thermal": {
+      "type": "thermal",
+      "material": "aluminum",
+      "engine": "fin-array thermal-resistance network + fin temperature profile",
+      "summary": {
+        "base_temp_at_100W_C": 132.388712020623,
+        "thermal_resistance_K_per_W": 1.07388712020623,
+        "fin_efficiency": 0.9762601085274492
+      },
+      "chaos_metrics": {
+        "largest_lyapunov_exponent": 0.029194734908893263,
+        "lyapunov_method": "Rosenstein (emb_dim=3, tau=1)",
+        "lyapunov_trajectory_len": 410,
+        "temperature_kurtosis_fisher": -1.2226062630804015,
+        "temperature_kurtosis_pearson": 1.7773937369195985
+      }
+    }
+  }
+}
